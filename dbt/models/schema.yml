@@ -2,16 +2,36 @@ version: 2
 
 models:
   - name: valid_trips
-    description: The trips that pass R1 to R4. Add one test per rule here.
+    description: The trips that pass R1 to R4.
     columns:
       - name: trip_id
         data_tests:
           - not_null
+          - unique
       - name: VendorID
         data_tests:
           - accepted_values:
               arguments:
                 values: [1, 2]
                 quote: false
+          - not_null
+      - name: tpep_pickup_datetime
+        data_tests:
+          - not_null
+      - name: tpep_dropoff_datetime
+        data_tests:
+          - not_null
+      - name: total_amount
+        data_tests:
+          - not_null
+      - name: payment_type
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: [1, 2, 3, 4, 5, 6]
+                quote: false
+          - not_null
+    data_tests:
+      - trip_ranges
   - name: quarantine
     description: One row per invalid record, columns trip_id and rule.

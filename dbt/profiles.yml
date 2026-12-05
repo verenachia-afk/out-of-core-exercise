@@ -12,3 +12,4 @@ out_of_core:
       settings:
         # DuckDB's default (80% of the 1 GB limit) leaves no room for dbt itself: the build is killed on the full data.
         memory_limit: 500MB
+        threads: 2

@@ -1,6 +1,3 @@
--- One row per invalid record: its trip_id and the rule it breaks. Starter: no rule applied, no rows.
-select
-    trip_id,
-    cast(null as varchar) as rule
-from {{ ref('stg_trips') }}
-where false
+select trip_id, invalid_rule as rule
+from {{ ref('classified_trips') }}
+where invalid_rule is not null

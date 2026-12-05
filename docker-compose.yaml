@@ -2,11 +2,13 @@ services:
   pipeline:
     build: .
     image: out-of-core-exercise
+    pull_policy: build
     container_name: out-of-core-exercise
     # Swap limit equal to the memory limit: no swap, so going over the limit kills the process.
     mem_limit: 1g
     memswap_limit: 1g
     cpus: 2
     working_dir: /work
+    command: ["./run.sh"]
     volumes:
       - .:/work

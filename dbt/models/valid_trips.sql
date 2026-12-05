@@ -1,3 +1,11 @@
--- The trips that pass R1 to R4. Starter: every row, no rule applied yet.
-select *
-from {{ ref('stg_trips') }}
+select
+    trip_id,
+    VendorID,
+    tpep_pickup_datetime,
+    tpep_dropoff_datetime,
+    passenger_count,
+    trip_distance,
+    payment_type,
+    total_amount
+from {{ ref('classified_trips') }}
+where invalid_rule is null
